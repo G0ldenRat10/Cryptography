@@ -1,0 +1,15 @@
+Svaki napad u RSA prati ovaj lanac:
+n ──(faktorizacija)──► p, q ──► φ = (p−1)(q−1) ──► d = e⁻¹ mod φ ──► m = c^d mod n
+
+Smer napred je lak: ko ima p i q, za par milisekundi izračuna φ, pa d, pa dešifruje.
+Prva karika je teška: iz n dobiti p i q. Za n od 2048 bita to niko ne ume, i na tome stoji cela sigurnost.
+Šifrovanje c = m^e mod n svako može da uradi, jer su n i e javni. Obrnuti put (izvući m iz c) bez d je praktično nemoguć. Zato se RSA zove trapdoor funkcija: laka u jednom smeru, teška u drugom, osim ako imaš „tajna vrata“ d.
+Potpis ide obrnuto: vlasnik ključa potpisuje sa s = m^d mod n, a svako proverava da li je s^e mod n = m.
+
+Skoro uvek dobiješ n, e, c i, ako imaš sreće, još nešto. Prolaziš kroz pitanja redom:
+
+Da li mogu da faktorišem n? Probaj factordb.com i sympy. Proveri da li n ima neobičnu strukturu: da li je prost, da li je kvadrat, da li ima mnogo malih faktora, da li su p i q blizu jedan drugom, da li dva ključa dele isti p (to otkriva gcd).
+Da li je e čudan? Da li je jako mali (1, 3)? Da li je m toliko mali da je m^e < n, pa mod n uopšte „ne radi“? Da li je ista poruka poslata na više ključeva?
+Da li je d mali? Ogroman e često znači mali d, a za mali d postoje poznati napadi.
+Da li imam neku ekstra informaciju? Procureli d, φ, dP ili deo od p, ili server koji ti dešifruje ili potpisuje šta pošalješ.
+Da li fali padding? Textbook RSA je deterministički i ima matematička svojstva koja se zloupotrebljavaju (m₁^e · m₂^e = (m₁·m₂)^e).
