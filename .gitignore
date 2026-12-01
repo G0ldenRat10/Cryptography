@@ -5,13 +5,23 @@ __pycache__/
 venv/
 env/
 .ipynb_checkpoints/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.sage.py
 
 # local
 .env
 *.env
+*.log
+
+# cheatsheet-ovi (ostaju samo lokalno)
+Imports_Cheetsheet/
+*[Cc]he[ae]t[Ss]heet*
 
 # editor
 .idea/
+.vscode/
 *.swp
 *~
 .DS_Store
