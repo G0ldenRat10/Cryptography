@@ -1,6 +1,7 @@
+from pathlib import Path
 from Crypto.PublicKey import RSA 
 
-with open('Cryptohack/Challenges/General/Data_Formats/Privacy-Enchanced-Mail/privacy_enhanced_mail.pem', 'r') as file:
+with open(Path(__file__).parent / "privacy_enhanced_mail.pem", 'r') as file:
     key = RSA.import_key(file.read())
     
 d = key.d

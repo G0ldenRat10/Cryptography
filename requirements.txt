@@ -1,0 +1,7 @@
+pycryptodome
+pwntools
+sympy
+numpy
+pillow
+requests
+tqdm

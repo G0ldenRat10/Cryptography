@@ -1,8 +1,9 @@
+from pathlib import Path
 from Crypto.Cipher import AES
 import hashlib
 import random
 
-with open("Cryptohack/Courses/SYMMETRIC_CRIPTOGRAPHY/Passwords_As_Keys/words.txt") as f:
+with open(Path(__file__).parent / "words.txt") as f:
     words = [w.strip() for w in f.readlines()]
 
 

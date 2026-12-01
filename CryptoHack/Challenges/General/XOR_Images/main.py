@@ -1,3 +1,4 @@
+from pathlib import Path
 import numpy as np
 from PIL import Image # pip install Pillow
 
@@ -30,4 +31,4 @@ def xor_images(path1, path2, out_path="xor.png"):
     Image.fromarray(result).save(out_path)
     print(f"Saved: {out_path}  ({w}x{h})")
 
-xor_images("Cryptohack/Challenges/General/XOR_Images/flag.png", "Cryptohack/Challenges/General/XOR_Images/lemur.png", "Cryptohack/Challenges/General/XOR_Images/xor.png")
+xor_images(Path(__file__).parent / "flag.png", Path(__file__).parent / "lemur.png", Path(__file__).parent / "xor.png")
