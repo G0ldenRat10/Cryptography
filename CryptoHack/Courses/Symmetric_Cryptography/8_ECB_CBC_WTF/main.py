@@ -32,7 +32,7 @@ def return_block_number_aes(text):
  
 def ecb_cbc_mismatch(cbc_ciphertext, ecb_plaintext):
     num_blocks_cbc_total = return_block_number_aes(text=cbc_ciphertext)  # IV + C1 + C2 = 3
-    num_blocks_ecb       = return_block_number_aes(text=ecb_plaintext)   # IZMENA: D(IV) + D1 + D2 = 3
+    num_blocks_ecb       = return_block_number_aes(text=ecb_plaintext)   # D(IV) + D1 + D2 = 3
  
     if num_blocks_cbc_total is None or num_blocks_ecb is None:
         return None
@@ -49,7 +49,7 @@ def ecb_cbc_mismatch(cbc_ciphertext, ecb_plaintext):
     cbc_blocks = [cipher_hex[i:i+32] for i in range(0, len(cipher_hex), 32)]
     ecb_blocks = [ecb_plaintext[i:i+32] for i in range(0, len(ecb_plaintext), 32)]
  
-    # preskačemo prvi blok, AES_Decrypt(IV), da bi ecb_blocks[0] bio AES_Decrypt(C1)
+    # preskačem prvi blok, AES_Decrypt(IV), da bi ecb_blocks[0] bio AES_Decrypt(C1)
     ecb_blocks = ecb_blocks[1:]
  
     cleartext_blocks = []
