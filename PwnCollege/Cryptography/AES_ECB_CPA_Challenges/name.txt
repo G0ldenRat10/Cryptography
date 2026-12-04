@@ -1,0 +1,3 @@
+AES - Advanced Encryption Standard (16 block key)
+ECB - Electronic CodeBook - 16+ bytes block Standard
+CPA - Chosen Plaintext Attack 
