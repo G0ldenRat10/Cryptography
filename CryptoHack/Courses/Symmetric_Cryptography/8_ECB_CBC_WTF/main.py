@@ -14,6 +14,32 @@
 # ecb_plaintext je dobijen slanjem CELOG šifrata (IV || C1 || C2) decrypt funkciji,
 # pa sadrži 3 bloka: AES_Decrypt(IV) || AES_Decrypt(C1) || AES_Decrypt(C2).
 # Prvi blok, AES_Decrypt(IV), nam ne treba, jer IV nikad nije bio šifrovan.
+
+
+"""
+Lets compare what different modes of operation are
+
+https://en.wikipedia.org/wiki/Block_cipher_mode_of_operation
+
+So AES is a block cipher and on comparing ECB and CBC modes we find that
+
+ECB mode simply returns the output of the block cipher, no funny tricks
+
+CBC mode takes the output from the previous block and XORs it with the plaintext
+
+before feeding it to the block cipher. 
+This way current encryption is dependent upon all previous encryptions And repeated plaintext blocks dont get encrypted to the same stuff!
+
+Cool! Now coming to the challenge, if we have a CBC mode encrypted ciphertext and ECB decrypter, what else do we need?
+
+NOTHING just take the ciphertext from the previous block and xor it with the current block before feeding it the decrypter
+
+flagBlock0=D(cipherBlock0)⊕IV
+
+flagBlock1=D(cipherBlock1)⊕cipherBlock0
+
+Ascii decode the flag for fun
+"""
  
 cbc_ciphertext = '39d125faab16bfa609c70cd48a525b41ba23a99e7c89ea588d5e3ad2450f988937648a74b39e19942b67d894d39a7ab8'
 ecb_plaintext  = '7f48b117c059182ac3ae64d6251616f25aa35c8adf79c4956aa553e1ff313074e517dfae4dedb569ba011bf3642eb9f4'
