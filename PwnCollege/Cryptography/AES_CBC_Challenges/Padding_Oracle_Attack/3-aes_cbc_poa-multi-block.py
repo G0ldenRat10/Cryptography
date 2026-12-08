@@ -7,13 +7,11 @@ context.log_level = "error"
 BLOCK = 16
 
 # 1) get ciphertext: iv ‖ c1 ‖ ... ‖ cn
-# fix: this level's dispatcher takes "flag", not "pw"
 d = process(["/challenge/dispatcher", "flag"])
 d.recvuntil(b"TASK: ")
 data = bytes.fromhex(d.recvline().strip().decode())
 d.close()
 
-# fix: do NOT drop the last block — it holds real flag bytes + partial padding
 blocks = [data[i:i + BLOCK] for i in range(0, len(data), BLOCK)]
 
 # 2) worker oracle (one looping connection)
@@ -22,7 +20,6 @@ conn = None
 def _connect():
     global conn
     conn = process("/challenge/worker")
-    # fix: this worker prints NO banner, so do not recvline() here (it would hang)
 
 def oracle(prev, target):
     global conn
@@ -66,4 +63,3 @@ def recover(prev_real, target):
 # 3) recover every block using the block before it (iv for the first), then strip padding
 plaintext = b"".join(recover(blocks[i - 1], blocks[i]) for i in range(1, len(blocks)))
 print("flag:", unpad(plaintext, BLOCK).decode("latin1"))
-# fix: this level encrypts the flag directly — no redeem step
