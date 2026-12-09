@@ -1,3 +1,4 @@
+from math import ceil
 from Crypto.Cipher import AES
 from Crypto.Util.Padding import pad, unpad
 from Crypto.Util.strxor import strxor
@@ -26,6 +27,7 @@ def aes_cbc_encrypt(plaintext):
 
     return ciphertext, key
 
+
 def aes_cbc_decrypt(ciphertext,key):
     # Pulling out IV from ciphertext:
     iv = ciphertext[:16]
@@ -37,6 +39,7 @@ def aes_cbc_decrypt(ciphertext,key):
     # on other it will be plaintext
     previous = iv
     plaintext_blocks = []
+
     #Decryption proces:
     for i in range(0,len(ciphertext),16):
         c_block = ciphertext[i:i+16]
@@ -49,6 +52,53 @@ def aes_cbc_decrypt(ciphertext,key):
     for block in plaintext_blocks:
         plaintext += block.decode()
     return plaintext
+
+
+def aes_ctr_encrypt(plaintext):
+    # Convert plaintext to hexadecimal value:
+    plaintext = plaintext.encode('utf-8')
+    # Generate random 16 bytes key:
+    key = get_random_bytes(16)
+    # Generate Initialization Vectior (IV):
+    iv = get_random_bytes(16)
+    # Setting up AES encryption standard to use:
+    cipher = AES.new(key,AES.MODE_ECB)  # usage: cipher.encrypt(blok) 
+    # Calculate how much blocks are needed for keystream:
+    ks_blocks = ceil(len(plaintext) / 16)
+    # Declare starting counter:
+    counter0 = int.from_bytes(iv, 'big')
+
+    # Iterate for every keystream block:
+    # Block is in range from 0,1,2,...,n-blocks
+    # So naturally for the first iteration: counter0 + 0
+    keystream = b''
+    for n in range(ks_blocks):
+        # Declare counter,
+        # modulo 2**128 if counter passes 128-bit value ,
+        # Convert the counter block to bytes:
+        ctr_block = ((counter0 + n) % 2**128).to_bytes(16, 'big')
+        ks_block = cipher.encrypt(ctr_block)
+        keystream += ks_block
+    keystream = keystream[:len(plaintext)]
+    body = strxor(plaintext,keystream)
+    ciphertext = iv + body
+    return ciphertext, key
+
+def aes_ctr_decrypt(ciphertext, key):
+    iv = ciphertext[:16]
+    body = ciphertext[16:]
+    cipher = AES.new(key,AES.MODE_ECB)  # usage: cipher.encrypt(blok) 
+    counter0 = int.from_bytes(iv, 'big')
+    ks_blocks = ceil(len(body) / 16)
+    keystream = b''
+    for n in range(ks_blocks):
+        ctr_block = ((counter0 + n) % 2**128).to_bytes(16, 'big')
+        ks_block = cipher.encrypt(ctr_block)
+        keystream += ks_block
+    keystream = keystream[:len(body)]
+    body = strxor(body,keystream)
+    plaintext = body
+    return plaintext.decode()
 
 
 

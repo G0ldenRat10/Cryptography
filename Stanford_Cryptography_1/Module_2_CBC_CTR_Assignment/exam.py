@@ -26,10 +26,29 @@ print(aes_cbc_decrypt(ciphertext1,key1)) # Basic CBC mode encryption needs paddi
 #
 #  CBC key: 140b41b22a29beb4061bda66b6747e14
 #
-# CBC Ciphertext 2: 5b68629feb8606f9a6667670b75b38a5b4832d0f26e1ab7da33249de7d4afc48e713ac646ace36e872ad5fb8a512428a6e21364b0c374df45503473c5242a253
+#  CBC Ciphertext 2: 5b68629feb8606f9a6667670b75b38a5b4832d0f26e1ab7da33249de7d4afc48e713ac646ace36e872ad5fb8a512428a6e21364b0c374df45503473c5242a253
 
 ciphertext2 = bytes.fromhex('5b68629feb8606f9a6667670b75b38a5b4832d0f26e1ab7da33249de7d4afc48e713ac646ace36e872ad5fb8a512428a6e21364b0c374df45503473c5242a253')
 
 print(aes_cbc_decrypt(ciphertext2,key1)) # Our implementation uses rand. IV
 
-# To be continued
+# Question 3
+#
+# CTR key: 36f18357be4dbd77f050515c73fcf9f2
+#
+# CTR Ciphertext: 5b68629feb8606f9a6667670b75b38a5b4832d0f26e1ab7da33249de7d4afc48e713ac646ace36e872ad5fb8a512428a6e21364b0c374df45503473c5242a253
+
+key2 = bytes.fromhex('36f18357be4dbd77f050515c73fcf9f2')
+ciphertext3 = bytes.fromhex('69dda8455c7dd4254bf353b773304eec0ec7702330098ce7f7520d1cbbb20fc388d1b0adb5054dbd7370849dbf0b88d393f252e764f1f5f7ad97ef79d59ce29f5f51eeca32eabedd9afa9329')
+
+print(aes_ctr_decrypt(ciphertext3,key2))
+
+# Question 4
+#
+# CTR key: 36f18357be4dbd77f050515c73fcf9f2
+#
+# CTR Ciphertext 2: 770b80259ec33beb2561358a9f2dc617e46218c0a53cbeca695ae45faa8952aa0e311bde9d4e01726d3184c34451
+
+ciphertext4 = bytes.fromhex('770b80259ec33beb2561358a9f2dc617e46218c0a53cbeca695ae45faa8952aa0e311bde9d4e01726d3184c34451')
+
+print(aes_ctr_decrypt(ciphertext4,key2))
