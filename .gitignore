@@ -1,27 +1,43 @@
-# python
+# Python
 __pycache__/
 *.py[cod]
-.venv/
-venv/
-env/
+*.egg-info/
+build/
+dist/
 .ipynb_checkpoints/
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
 *.sage.py
 
-# local
-.env
-*.env
-*.log
+# Virtual environments
+.venv/
+venv/
+env/
 
-# cheatsheet-ovi (ostaju samo lokalno)
+# Secrets and local configuration
+.env
+.env.*
+*.env
+
+# Local-only notes and cheatsheets
 Imports_Cheetsheet/
 *[Cc]he[ae]t[Ss]heet*
 
-# editor
+# CTF tooling artifacts (pwntools / gdb core dumps, histories, logs)
+core
+core.[0-9]*
+.gdb_history
+*.log
+
+# Large wordlists (download locally, never commit)
+rockyou.txt
+*.wordlist
+
+# Editors and OS
 .idea/
 .vscode/
 *.swp
 *~
 .DS_Store
+Thumbs.db
