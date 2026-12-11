@@ -1,21 +1,3 @@
-# Ranjivost ECB/CBC mismatch:
-# Enkripcija koristi CBC režim, pa šifrat ima oblik IV || C1 || C2 || ..., IV (Initialization Vector) je
-# prvih 16 bajtova = prvih 32 heksadecimalne cifre šifrata koji vraća encrypt_flag
-# gde CBC dekripcija zahteva P[i] = AES_Decrypt(C[i]) XOR C[i-1] (za prvi blok C[-1] = IV).
-# Međutim, servis za dekripciju koristi ECB režim, pa vraća samo AES_Decrypt(C[i]) — bez XOR koraka sa prethodnim blokom.
-# Pošto je XOR involucija i javna operacija,
-# taj nedostajući korak možemo ručno da vratimo:
-# uzmemo izlaz servisa i XOR-ujemo ga sa prethodnim blokom šifrata (ili IV za prvi blok),
-# čime rekonstruišemo originalni otvoreni tekst bez poznavanja ključa.
-# Dakle, ranjivost ne leži u AES-u (koji je jak),
-# već u nekonzistentnoj upotrebi režima rada — CBC i ECB nisu kompatibilni, pa se lančani mehanizam CBC-a gubi,
-# a napadač ga može ručno obnoviti jer je XOR deterministički i javan.
-#
-# ecb_plaintext je dobijen slanjem CELOG šifrata (IV || C1 || C2) decrypt funkciji,
-# pa sadrži 3 bloka: AES_Decrypt(IV) || AES_Decrypt(C1) || AES_Decrypt(C2).
-# Prvi blok, AES_Decrypt(IV), nam ne treba, jer IV nikad nije bio šifrovan.
-
-
 """
 Lets compare what different modes of operation are
 
@@ -67,7 +49,6 @@ def ecb_cbc_mismatch(cbc_ciphertext, ecb_plaintext):
         print("Block number is not equal!")
         return None
  
-    # IV je prvi blok, šifrat su ostali
     iv_hex     = cbc_ciphertext[:32]
     cipher_hex = cbc_ciphertext[32:]
  
@@ -90,4 +71,4 @@ def ecb_cbc_mismatch(cbc_ciphertext, ecb_plaintext):
  
 result = ecb_cbc_mismatch(cbc_ciphertext=cbc_ciphertext, ecb_plaintext=ecb_plaintext)
 if result is not None:
-    print(result.decode())                              # .decode() za čist tekst
+    print(result.decode())                              # .decode() 
